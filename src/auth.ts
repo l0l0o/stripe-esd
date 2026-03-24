@@ -24,8 +24,25 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         const isValid = await bcrypt.compare(password, user.password);
         if (!isValid) return null;
 
-        return { id: user.id, name: user.name, email: user.email };
+        return {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          isSubscribed: user.isSubscribed,
+        };
       },
     }),
   ],
+  callbacks: {
+    jwt({ token, user }) {
+      if (user) {
+        token.isSubscribed = user.isSubscribed;
+      }
+      return token;
+    },
+    session({ session, token }) {
+      session.user.isSubscribed = token.isSubscribed;
+      return session;
+    },
+  },
 });

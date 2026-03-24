@@ -16,6 +16,13 @@ model User {
   name      String
   email     String   @unique
   password  String
+  
+  stripeCustomerId     String?  @unique
+  stripeSubscriptionId String?
+  stripePriceId        String?
+  stripeStatus         String?
+  isSubscribed         Boolean  @default(false)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
